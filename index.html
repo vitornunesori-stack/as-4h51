@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Algo que aponta para o eterno</title>
+<meta name="claude:search" content="Carta de amor contada como um filme antigo em preto e prata. Uma folha dobrada se abre ao toque, a música começa e cada parágrafo vira uma cena, com planos de cinema clássico, uma colagem de papéis rasgados com retratos, um relógio e uma tira de película. As palavras se acendem conforme a leitura avança.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080807">
+<style>
+@font-face{font-family:Corm;src:url(serif.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Corm;src:url(serif-italic.woff2) format("woff2");font-style:italic;font-display:swap}
+:root{color-scheme:dark;--k:#080807;--s:#ece7db;--paper:#ddd6c5;--ink:#1d1a16}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--k)}
+body{margin:0;background:var(--k);color:var(--s);font:400 clamp(26px,6.7vw,37px)/1.32 Corm,"Cormorant Garamond",Garamond,Georgia,serif;overflow-x:clip}
+body:not(.on){overflow:hidden}
+p{margin:0;max-width:21em;text-wrap:pretty}
+video,img{display:block;width:100%;height:100%;object-fit:cover}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:1px solid var(--s);outline-offset:8px}
+[hidden]{display:none!important}
+.w{opacity:.2;transition:opacity .5s}.w.l{opacity:1}
+#grain{position:fixed;inset:-180px;z-index:8;pointer-events:none;background:url(grao.png);opacity:.5;animation:g .7s steps(1) infinite}
+@keyframes g{0%{transform:none}17%{transform:translate(70px,-50px)}34%{transform:translate(-90px,60px)}51%{transform:translate(40px,110px)}68%{transform:translate(-60px,-100px)}85%{transform:translate(110px,30px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.w{opacity:1}}
+</style></head><body>
+<div id="grain" aria-hidden="true"></div>
+
+<style>
+#open{position:fixed;inset:0;z-index:5;overflow:hidden;background:var(--k);transition:opacity 1.6s}
+#frame{position:absolute;left:0;right:0;top:13vh;top:13svh;height:41vh;height:41svh;overflow:hidden;animation:in 2.4s .2s both;transition:opacity 1.4s}
+#frame::after{content:"";position:absolute;inset:0;background:linear-gradient(#08080700 45%,#080807b0)}
+#open h1{position:absolute;z-index:2;left:6vw;right:6vw;top:54vh;top:54svh;margin:0;font-weight:400;font-style:italic;font-size:min(13.6vw,8.6vh);line-height:.98;letter-spacing:-.03em;transform:translateY(-52%);text-shadow:0 0 34px #080807b0;animation:in 2.2s 1.1s both;transition:opacity .9s}
+#open h1 span{display:block}#open h1 span+span{text-align:right}
+@keyframes in{from{opacity:0}}
+#sheet{--w:min(70vw,37vh,350px);--h:calc(var(--w)*.44);--dx:0px;--dy:0px;position:absolute;z-index:3;left:calc(50% - var(--w)/2);bottom:max(9vh,46px);width:var(--w);height:var(--h);transform-style:preserve-3d;transform:perspective(1300px) rotateX(10deg) rotateZ(-1.6deg);transition:transform 2s cubic-bezier(.45,0,.15,1);animation:in 1.8s 2s both}
+#sheet>span{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1.25s cubic-bezier(.45,0,.2,1)}
+#sheet i{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;font-style:normal;color:var(--ink);background:url(folha.jpg) 0 50%/100% 300%}
+#sheet i::after{content:"";position:absolute;inset:0;background:linear-gradient(#0002,#0000 10% 90%,#0002)}
+#sheet .bk{transform:rotateX(180deg);background-position:0 0;display:grid;place-items:center;font-size:clamp(20px,calc(var(--w)*.078),27px);font-style:italic}
+#sheet .bk::after{background:linear-gradient(#fff3,#0000 3px 86%,#0000001c)}
+#sheet .m i{box-shadow:0 22px 44px #000d}
+#sheet .t{top:calc(-1*var(--h));bottom:auto;height:100%;transform-origin:bottom;transform:translateZ(3px) rotateX(-176.5deg);z-index:3}
+#sheet .b{top:var(--h);bottom:auto;height:100%;transform-origin:top;transform:translateZ(1px) rotateX(179deg)}
+#sheet .t i:first-child{background-position:0 0}#sheet .b i:first-child{background-position:0 100%}
+#sheet em{position:absolute;left:9%;right:9%;font-style:normal;font-size:calc(var(--w)*.0555);line-height:1.34;text-align:left;top:calc(var(--h)*.24)}
+#sheet .m em{top:calc(var(--h)*-.76)}#sheet .b em{top:calc(var(--h)*-1.76)}
+.go #frame{opacity:.2}.go #open h1{opacity:0}
+.go #open h1,.go #frame,.go #sheet{animation:none}
+.go #sheet{transform:perspective(1300px) translate(var(--dx),var(--dy))}
+.go #sheet .t{transform:rotateX(0);transition-delay:.25s}.go #sheet .b{transform:rotateX(0);transition-delay:.95s}
+.zoom #sheet{transform:perspective(1300px) translate(var(--dx),var(--dy)) scale(9);transition:transform 1.9s cubic-bezier(.7,0,.9,.6)}
+.zoom #sheet em{opacity:0;transition:opacity .9s .2s}
+.on #open{opacity:0;visibility:hidden;transition:opacity 1.8s,visibility 0s 1.8s}
+@media(min-width:900px){#frame{left:14vw;right:14vw;top:9vh;height:70vh}#open h1{left:7vw;right:auto;top:auto;bottom:7vh;font-size:min(9vw,17vh);line-height:.9;transform:none}#open h1 span+span{text-align:left;padding-left:1.1em}#sheet{--w:min(25vw,340px);left:auto;right:7vw;bottom:11vh}}
+</style>
+<section id="open">
+<div id="frame"><video id="film" src="filme.mp4" poster="sussurro.jpg" autoplay muted loop playsinline aria-hidden="true"></video></div>
+<h1><span>Algo que aponta </span><span>para o eterno</span></h1>
+<button id="sheet" aria-label="Abrir a carta">
+<span class="m"><i><em></em></i></span>
+<span class="b"><i><em></em></i><i class="bk"></i></span>
+<span class="t"><i><em></em></i><i class="bk">toque para abrir</i></span>
+</button>
+</section>
+
+<main id="main" hidden>
+<style>
+section.c{position:relative}
+.x{padding:0 max(7vw,24px)}
+.fade{-webkit-mask-image:linear-gradient(#000 55%,#0000);mask-image:linear-gradient(#000 55%,#0000)}
+#c1 .v{height:72vh;height:72svh}#c1 video{object-position:88% 0}
+#c1 .x{margin-top:-9vh;position:relative;padding-bottom:26vh}
+#c2{min-height:120vh;padding-block:16vh 24vh;overflow:clip}
+#c2 svg{position:absolute;width:max(150vw,min(110vh,900px));right:-78vw;top:50%;transform:translateY(-50%);opacity:.45}
+#c2 .x{position:relative}
+@media(min-width:900px){#c1 .v{height:88svh}#c1 .x{margin-left:38vw;margin-top:-20vh}#c2 svg{width:120vh;right:-24vh}}
+</style>
+<section class="c" id="c1"><div class="v fade"><video data-src="sussurro" muted loop playsinline></video></div>
+<div class="x"><p id="p1">Estive pensando em dedicar estes pequenos parágrafos a você já há alguns dias. Estamos praticamente há um mês juntos e, por mais que seja um período tão curto, tenho a sensação de que, pela primeira vez, alcancei aquilo que tanto procurava: algo que aponta para o eterno. Não apenas um amor terreno, mas uma trajetória ao lado de alguém com quem eu possa compartilhar a vida, todos os dias.</p></div></section>
+
+<section class="c" id="c2"><svg viewBox="-100 -100 200 200" fill="none" stroke="#ece7db" aria-hidden="true"><circle r="98" stroke-width=".35"/><circle r="84" stroke-width=".15"/><g id="ticks"></g><path d="M0 12V-50" stroke-width="1.5" transform="rotate(145.5)"/><path d="M0 15V-80" stroke-width=".9" transform="rotate(306)"/><g id="sec"><path d="M0 20V-88" stroke-width=".28"/></g><circle r="2.2" fill="#ece7db"/></svg>
+<div class="x"><p>Não quero que isso soe como algo informal demais, nem que perca a sinceridade do que sinto. Neste momento são 4h51 da manhã, em mais um daqueles dias em que espero ansiosamente você acordar, para então ser surpreendido pela sua voz mais doce, a mesma que me derrete de amor um pouco mais a cada dia.</p></div></section>
+
+<style>
+#c3{padding-bottom:22vh}
+#c3 .g{position:relative;height:118vw;max-height:125vh;margin-bottom:12vh}
+#c3 .g div{position:absolute;overflow:hidden;will-change:transform}
+#c3 .g .a{left:0;top:0;width:86%;height:62%}
+#c3 .g .e{right:0;bottom:0;width:62%;height:46%;box-shadow:-14px -14px 50px #000b}
+@media(min-width:900px){#c3{display:grid;grid-template-columns:1.1fr 1fr;align-items:center}#c3 .g{height:96vh;margin:0}}
+</style>
+<section class="c" id="c3"><div class="g"><div class="a" data-y="-.05"><video data-src="maos" muted loop playsinline></video></div><div class="e" data-y=".09"><video data-src="jardim" muted loop playsinline></video></div></div>
+<div class="x"><p>É impressionante o seu modo de amar. Você é sempre tão cuidadosa, tão atenciosa aos pequenos detalhes. Assim como o universo pareceu apresentar suas cores no mesmo dia em que nos unimos, nós, criaturas da criação, respondemos à vontade maior de Deus. E eu recebi um dos maiores privilégios que Ele poderia me conceder: a possibilidade de construir uma vida ao lado de uma mulher tão incrível, que eu sequer esperava encontrar.</p></div></section>
+
+<style>
+#c4{padding-top:12vh}
+#c4 .st{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#col{position:absolute;left:50%;top:3vh;width:min(100vw,54vh);height:calc(min(100vw,54vh)*1.2);transform:translateX(-50%)}
+#col img{position:absolute;height:auto;object-fit:fill;opacity:0;transform:translate(var(--x,0),var(--y,40px)) rotate(calc(var(--r)*2.2));transition:opacity 1.5s var(--d,0s),transform 2.4s var(--d,0s) cubic-bezier(.2,.7,.2,1)}
+#c4.s #col .k0,#c4[data-n="1"] #col .k1,#c4[data-n="2"] #col .k1,#c4[data-n="2"] #col .k2{opacity:1;transform:rotate(var(--r))}
+#c4[data-n="2"] #col .ela{transform:translate(3%,1%) rotate(1deg)}
+#c4 p{position:relative;margin-top:-100vh;margin-top:-100svh;padding:0 max(7vw,24px);max-width:none;z-index:2}
+#c4 p>span{display:flex;align-items:flex-end;height:130vh;height:130svh;padding-bottom:9vh}
+#c4 p>span:first-child{height:125vh;height:125svh}
+#c4 p>span>span{max-width:21em;text-shadow:0 0 10px #080807,0 0 18px #080807,0 0 30px #080807}
+#c4 .st::after{content:"";position:absolute;left:0;right:0;bottom:0;height:44%;background:linear-gradient(#0000,#080807d0 40%,var(--k) 70%)}
+@media(min-width:900px){#col{left:4vw;top:6vh;transform:none;width:min(52vw,73vh);height:calc(min(52vw,73vh)*1.2)}#c4 .st::after{display:none}#c4 p{margin-left:60vw;padding:0 4vw 0 0}#c4 p>span{padding-bottom:34vh}}
+</style>
+<section class="c" id="c4" data-n="0"><div class="st"><div id="col">
+<img class="k0" src="c-carta.webp" alt="" style="left:15%;top:3%;width:70%;--r:-2deg">
+<img class="k0" src="c-rio.webp" alt="" style="right:-1%;top:0;width:62%;--r:2.5deg;--d:.35s;--x:40px;--y:0px">
+<img class="k0" src="c-arvore.webp" alt="" style="left:1%;bottom:2%;width:53%;--r:-3deg;--d:.6s;--x:-40px;--y:0px">
+<img class="k2" src="c-ramo.webp" alt="" style="left:57%;top:55%;width:31%;--r:98deg;--y:24px;--d:.9s">
+<img class="k2 ele" src="c-ele.webp" alt="Retrato dele em papel rasgado, em preto e branco" style="right:3%;top:42%;width:47%;--r:2.5deg;--x:30px;--y:12px">
+<img class="k1 ela" src="c-ela.webp" alt="Retrato dela em papel rasgado, em preto e branco, olhando na direção dele" style="left:3%;top:17%;width:54%;--r:-2deg;--x:-30px;--y:12px">
+</div></div>
+<p><span><span>Eu já estava sem esperanças, determinado a trilhar meu caminho sozinho,</span></span> <span><span>quando, sem que eu soubesse, havia uma mulher que mudaria meus dias, que me faria crescer e me elevar também em minha masculinidade.</span></span> <span><span>Hoje posso dizer que estamos contemplando algo que começou da forma mais florida possível. Algo grande teve início.</span></span></p></section>
+
+<style>
+#c5{padding:24vh 0 24vh;overflow:clip}
+#strip{display:flex;width:max-content;gap:10px;padding:30px 10px;margin-bottom:14vh;background:#12110f;position:relative;will-change:transform}
+#strip::before,#strip::after{content:"";position:absolute;left:0;right:0;height:13px;background:repeating-linear-gradient(90deg,#0000 0 9px,#d8d2c4 9px 23px,#0000 23px 32px);opacity:.8}
+#strip::before{top:9px}#strip::after{bottom:9px}
+#strip div{height:clamp(190px,34vh,360px);aspect-ratio:1.42;overflow:hidden}
+@media(min-width:900px){#c5 .x{margin-left:38vw}}
+</style>
+<section class="c" id="c5"><div id="strip"><div><img src="arvore.jpg" alt=""></div><div><video data-src="rio" muted loop playsinline></video></div><div><img src="ela.jpg" alt="" style="object-position:70% 0"></div><div><video data-src="arvore" muted loop playsinline></video></div><div><img src="ele.jpg" alt="" style="object-position:0 35%"></div><div><video data-src="jardim" muted loop playsinline></video></div><div><img src="maos.jpg" alt=""></div></div>
+<div class="x"><p>Vejo toda a maturidade que demonstramos desde o começo, inclusive nas pequenas discussões, como uma dádiva. Lembro-me de uma ideia de São Tomás de Aquino: grandes coisas necessitam de grandes preparações. E não posso deixar de pensar que talvez Deus tenha preparado nossas disposições de tal maneira que pudéssemos nos encontrar e reconhecer um no outro algo tão precioso. Às vezes, sinceramente, não acredito que seria digno de uma mulher tão doce se não tivesse recebido as disposições necessárias para me unir a ela.</p></div></section>
+
+<style>
+#c6 .st{position:sticky;top:0;height:100vh;height:100svh}
+#c6 .st::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--k),#08080780 22%,#08080799 75%,var(--k))}
+#c6 .x{position:relative;margin-top:-30vh;padding-bottom:45vh}
+#c6 p{text-shadow:0 0 18px #080807}
+#end{position:relative;height:100vh;height:100svh;overflow:hidden}
+#end::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#080807a6,#08080766 45%,#08080700 80%),linear-gradient(var(--k),#08080722 30%,#08080744 55%,#080807d9)}
+#end p{position:absolute;z-index:2;left:6vw;bottom:15vh;max-width:none;font-style:italic;font-size:min(24vw,15vh);line-height:.8;letter-spacing:-.035em;text-shadow:0 0 60px #000a}
+#again{position:absolute;z-index:3;left:6vw;bottom:4vh;min-height:44px;font-size:21px;font-style:italic}
+@media(min-width:900px){#end p{font-size:min(13vw,19vh)}}
+#snd{position:fixed;z-index:9;right:12px;top:max(12px,env(safe-area-inset-top));width:44px;height:44px;display:grid;place-items:center;filter:drop-shadow(0 0 6px #000)}
+</style>
+<section class="c" id="c6"><div class="st"><video data-src="danca" muted loop playsinline></video></div>
+<div class="x"><p>Amor, meu coração bate mais forte sempre que penso em você. Já não consigo planejar nada sem que você esteja presente nos meus planos. Agradeço por todo o amor que me ofereceu até aqui. Você conhecia as dores pelas quais poderia passar e, mesmo assim, escolheu me oferecer algo que eu nunca havia recebido. Espero, de todo o coração, conseguir lhe entregar aquilo que talvez você também nunca tenha tido.</p></div></section>
+<section id="end"><video data-src="sono" muted loop playsinline></video><p>Eu te<br>amo<br>muito,<br>Kawanna.</p><button id="again">ler outra vez</button></section>
+</main>
+<style>
+#hint{position:fixed;z-index:7;left:0;right:0;bottom:0;padding:70px 0 max(16px,env(safe-area-inset-bottom));text-align:center;font-size:21px;font-style:italic;line-height:1.2;pointer-events:none;opacity:0;transition:opacity .7s;background:linear-gradient(#08080700,#080807e0 55%,#080807)}
+#hint.v{opacity:1}
+#hint svg{display:block;margin:8px auto 0;animation:dn 1.8s ease-in-out infinite}
+@keyframes dn{0%,100%{transform:none}50%{transform:translateY(7px)}}
+</style>
+<div id="hint" aria-hidden="true">deslize para continuar<svg width="22" height="30" viewBox="0 0 22 30" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M11 0V28M3 20 11 28 19 20"/></svg></div>
+<button id="snd" aria-label="Pausar música" hidden><svg width="16" height="16" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M5 2h2v14H5zM11 2h2v14h-2z"/></svg></button>
+<audio id="song" src="musica.mp3" preload="auto" loop></audio>
+
+<script>
+{
+const $=i=>document.getElementById(i),$$=q=>[...document.querySelectorAll(q)],B=document.body.classList;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,song=$('song'),snd=$('snd'),film=$('film'),main=$('main');
+const first=$('p1').textContent;$$('#sheet em').forEach(e=>e.textContent=first);
+$('ticks').innerHTML=Array.from({length:60},(_,i)=>`<path d="M0 -98V${i%5?-94:-86}" stroke-width="${i%5?.25:.8}" transform="rotate(${i*6})"/>`).join('');
+if(calm){film.removeAttribute('autoplay');film.pause()}
+
+// Cada palavra vira um span, que se acende conforme a leitura avança.
+const paras=$$('main .x p,#c4 p>span>span').map(p=>{
+  const words=p.textContent.split(/\s+/).filter(Boolean);p.textContent='';
+  const spans=words.map((t,i)=>{const s=document.createElement('span');s.className='w';s.textContent=t;p.append(s,i<words.length-1?' ':'');return s});
+  return{p,spans,n:0};
+});
+const vids=$$('video[data-src]');
+vids.forEach(v=>{v.poster=v.dataset.src+'.jpg';v.setAttribute('aria-hidden','true')});
+const near=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:on})=>{
+  if(on){if(!v.src)v.src=v.dataset.src+'.mp4';if(!calm)v.play().catch(()=>{})}else v.pause();
+}),{rootMargin:'35% 0px'});
+
+const c4=$('c4'),beats=$$('#c4 p>span>span'),strip=$('strip'),drift=$$('[data-y]');
+let due=false;
+const draw=()=>{due=false;if(main.hidden)return;
+  const H=innerHeight;
+  for(const o of paras){const r=o.p.getBoundingClientRect();if(r.bottom<-H||r.top>H*2)continue;
+    const n=Math.round(Math.max(0,Math.min(1,(H*.9-r.top)/(r.height+H*.2)))*o.spans.length);
+    if(n!==o.n){o.spans.forEach((s,i)=>s.classList.toggle('l',i<n));o.n=n}}
+  let k=0;beats.forEach((b,i)=>{if(b.getBoundingClientRect().top<H*1.02)k=i});c4.dataset.n=k;c4.classList.toggle('s',c4.getBoundingClientRect().top<H*.45);
+  if(calm)return;
+  for(const d of drift){const r=d.parentNode.getBoundingClientRect();d.style.transform=`translateY(${(r.top+r.height/2-H/2)*d.dataset.y}px)`}
+  const r=strip.parentNode.getBoundingClientRect(),t=Math.max(0,Math.min(1,(H-r.top)/(H*1.5)));
+  strip.style.transform=`translateX(${-t*(strip.offsetWidth-innerWidth)*.85}px)`;
+};
+const ask=()=>{if(!due){due=true;requestAnimationFrame(draw)}};
+// Aviso de deslizar: aparece ao abrir e volta se ela ficar parada.
+let idle;const nudge=ms=>{clearTimeout(idle);$('hint').classList.remove('v');idle=setTimeout(()=>{if(!main.hidden&&$('end').getBoundingClientRect().top>innerHeight*.5)$('hint').classList.add('v')},ms)};
+addEventListener('scroll',()=>{ask();if(!main.hidden)nudge(7000)},{passive:true});addEventListener('resize',ask);
+if(!calm)setInterval(()=>{if(!main.hidden)$('sec').style.transform=`rotate(${Math.floor(Date.now()/1000)%60*6}deg)`},1000);
+
+let opened=false;
+fetch('musica.mp3').then(r=>r.ok?r.blob():Promise.reject()).then(b=>{if(!opened)song.src=URL.createObjectURL(new Blob([b],{type:'audio/mpeg'}))}).catch(()=>{});
+const label=()=>{const p=song.paused;snd.setAttribute('aria-label',p?'Tocar música':'Pausar música');snd.querySelector('path').setAttribute('d',p?'M5 2 16 9 5 16Z':'M5 2h2v14H5zM11 2h2v14h-2z')};
+song.onplay=song.onpause=label;
+snd.onclick=()=>song.paused?song.play().catch(label):song.pause();
+const wait=ms=>new Promise(r=>setTimeout(r,calm?0:ms));
+$('sheet').onclick=async()=>{
+  if(opened)return;opened=true;
+  const f=$('sheet').getBoundingClientRect();$('sheet').style.setProperty('--dx',innerWidth/2-f.left-f.width/2+'px');$('sheet').style.setProperty('--dy',innerHeight/2-f.top-f.height/2+'px');
+  song.currentTime=0;song.play().catch(label);snd.hidden=false;
+  B.add('go');await wait(3600);
+  B.add('zoom');await wait(1650);
+  main.hidden=false;scrollTo(0,0);B.add('on');vids.forEach(v=>near.observe(v));film.pause();draw();setTimeout(()=>{if(scrollY<20)nudge(0)},1500);
+};
+$('again').onclick=()=>scrollTo({top:0,behavior:calm?'auto':'smooth'});
+}
+</script>
+</body></html>
